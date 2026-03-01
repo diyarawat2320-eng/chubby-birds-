@@ -49,16 +49,16 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x86d6ff, 34, 100);
+scene.fog = new THREE.Fog(0x020617, 34, 100);
 
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 260);
 camera.position.set(-9.6, 2.1, 16.6);
 camera.lookAt(-0.8, 1, 0);
 
-const hemi = new THREE.HemisphereLight(0xdff6ff, 0x17264d, 1.08);
+const hemi = new THREE.HemisphereLight(0x0f172a, 0x020617, 1.2);
 scene.add(hemi);
 
-const sun = new THREE.DirectionalLight(0xfff2c6, 1.6);
+const sun = new THREE.DirectionalLight(0xfde047, 1.4);
 sun.position.set(12, 20, 11);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
@@ -68,11 +68,11 @@ sun.shadow.camera.top = 22;
 sun.shadow.camera.bottom = -22;
 scene.add(sun);
 
-const rim = new THREE.PointLight(0x73deff, 2.1, 36);
+const rim = new THREE.PointLight(0x38bdf8, 2.5, 36);
 rim.position.set(-12, 4, -6);
 scene.add(rim);
 
-const fill = new THREE.PointLight(0xffbb74, 1.1, 30);
+const fill = new THREE.PointLight(0xeab308, 1.5, 30);
 fill.position.set(4, -1, 10);
 scene.add(fill);
 
@@ -95,30 +95,30 @@ const shared = {
   pipeGeo: new THREE.CylinderGeometry(2.1, 2.4, 12, 18),
   capGeo: new THREE.TorusGeometry(2.2, 0.24, 12, 34),
   pipeMat: new THREE.MeshStandardMaterial({
-    color: 0x2dc67d,
-    roughness: 0.45,
-    metalness: 0.16,
+    color: 0x1e293b,
+    roughness: 0.2,
+    metalness: 0.8,
   }),
   stripeMat: new THREE.MeshStandardMaterial({
-    color: 0x8dffd1,
-    roughness: 0.32,
-    metalness: 0.2,
-    emissive: 0x1a5d45,
-    emissiveIntensity: 0.42,
+    color: 0xfef08a,
+    roughness: 0.2,
+    metalness: 0.8,
+    emissive: 0xca8a04,
+    emissiveIntensity: 0.5,
   }),
   coinMat: new THREE.MeshStandardMaterial({
-    color: 0xffdc58,
-    emissive: 0xc78100,
-    emissiveIntensity: 0.45,
-    roughness: 0.24,
-    metalness: 0.72,
+    color: 0xfef08a,
+    emissive: 0xeab308,
+    emissiveIntensity: 0.5,
+    roughness: 0.1,
+    metalness: 0.9,
   }),
   featherMat: new THREE.MeshStandardMaterial({
-    color: 0x95ecff,
-    emissive: 0x2d9dd2,
-    emissiveIntensity: 0.74,
-    roughness: 0.32,
-    metalness: 0.12,
+    color: 0x38bdf8,
+    emissive: 0x0284c7,
+    emissiveIntensity: 0.8,
+    roughness: 0.2,
+    metalness: 0.3,
   }),
 };
 
@@ -204,11 +204,11 @@ function updateCombo(value) {
 function buildCloud() {
   const group = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.96,
-    metalness: 0,
+    color: 0x334155,
+    roughness: 0.8,
+    metalness: 0.1,
     transparent: true,
-    opacity: 0.82,
+    opacity: 0.6,
   });
 
   for (let i = 0; i < 4; i += 1) {
@@ -228,13 +228,13 @@ function buildMountain() {
   const height = 6 + Math.random() * 6;
   const base = 2.4 + Math.random() * 2;
   const geo = new THREE.ConeGeometry(base, height, 6);
-  const hue = 0.56 + Math.random() * 0.06;
+  const hue = 0.6; // Deep blue base
   const sat = 0.4 + Math.random() * 0.2;
-  const lum = 0.2 + Math.random() * 0.12;
+  const lum = 0.05 + Math.random() * 0.05; // Very dark mountains
   const mat = new THREE.MeshStandardMaterial({
     color: new THREE.Color().setHSL(hue, sat, lum),
-    roughness: 0.88,
-    metalness: 0,
+    roughness: 0.9,
+    metalness: 0.1,
   });
 
   const mount = new THREE.Mesh(geo, mat);
