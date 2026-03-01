@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chubby Birds 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-shell">
+      <canvas id="game-canvas" aria-label="Chubby Birds 3D game"></canvas>
+
+      <div id="hud">
+        <div class="badge">
+          <span class="label">Score</span>
+          <span id="score">0</span>
+        </div>
+        <div class="badge">
+          <span class="label">Best</span>
+          <span id="best">0</span>
+        </div>
+        <div class="badge hot">
+          <span class="label">Combo</span>
+          <span id="combo">x0</span>
+        </div>
+        <div class="badge">
+          <span class="label">Coins</span>
+          <span id="coins">0</span>
+        </div>
+        <div class="badge">
+          <span class="label">Level</span>
+          <span id="level">1</span>
+        </div>
+      </div>
+
+      <div id="top-actions">
+        <button id="pause-btn" class="ghost" type="button">Pause</button>
+      </div>
+
+      <div id="boost-meter" class="hidden">
+        <span>Feather Boost</span>
+        <div class="meter"><i id="boost-fill"></i></div>
+      </div>
+
+      <div id="toast"></div>
+
+      <div id="center-panel" class="panel show">
+        <h1>Chubby Birds 3D</h1>
+        <p>Fly through neon tunnels. Collect coins and feathers for bonus points.</p>
+        <button id="start-btn" type="button">Start Flight</button>
+      </div>
+
+      <div id="game-over" class="panel">
+        <h2>Crash Landing</h2>
+        <p>Score: <span id="final-score">0</span></p>
+        <p>Coins: <span id="final-coins">0</span> | Level: <span id="final-level">1</span></p>
+        <button id="restart-btn" type="button">Fly Again</button>
+      </div>
+
+      <div id="paused-tag">PAUSED</div>
+      <div id="hint">SPACE / CLICK / TAP | P TO PAUSE</div>
+      <div id="flash"></div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
